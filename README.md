@@ -1,8 +1,8 @@
 # NextFlows MCP Server
 
-This repository contains my work, tasks, and project progress for the **NextFlows Academy – Building an MCP for an AI Engine** program.
+This repository contains my work, assignments, and project progress for the **NextFlows Academy – Building an MCP for an AI Engine** program.
 
-Throughout this academy, I will learn the fundamentals of the **Model Context Protocol (MCP)** and build a complete MCP server from scratch while documenting my learning journey.
+Throughout this academy, I am learning the **Model Context Protocol (MCP)** by building a complete MCP server from scratch while documenting my learning journey, implementation decisions, and hands-on exercises.
 
 ---
 
@@ -10,15 +10,17 @@ Throughout this academy, I will learn the fundamentals of the **Model Context Pr
 
 The goal of this project is to explore how AI models can securely communicate with external tools and services using the **Model Context Protocol (MCP)**.
 
-Throughout the program, I will:
+The project currently includes a **TypeScript-based MCP server** with an initial `greet` tool, successfully tested using the **MCP Inspector**.
 
-- Learn the fundamentals of MCP.
-- Build an MCP server from scratch.
-- Implement custom MCP tools and resources.
-- Design JSON Schemas for MCP tools.
-- Connect the server to an AI engine.
-- Complete weekly assignments and hands-on exercises.
-- Document my learning journey and project progress.
+Throughout the academy, I will:
+
+- Learn the fundamentals of the Model Context Protocol (MCP)
+- Build a complete MCP server from scratch
+- Implement custom MCP tools, resources, and prompts
+- Design and validate JSON Schemas using Zod
+- Connect the MCP server to an AI engine
+- Complete weekly assignments and hands-on exercises
+- Document my learning journey and project progress
 
 ---
 
@@ -28,44 +30,38 @@ Throughout the program, I will:
 - TypeScript
 - Model Context Protocol (MCP)
 - MCP TypeScript SDK
-- Git & GitHub
+- Zod
 - JSON Schema
+- Git & GitHub
 - Visual Studio Code
 
 ---
 
-## Planned Project Structure
+## Current Project Structure
 
 ```text
 nextflows-mcp-server/
 ├── README.md
 ├── package.json
 ├── package-lock.json
-├── src/
-│   ├── server.ts
-│   ├── tools/
-│   ├── resources/
-│   └── prompts/
-├── docs/
-│   ├── meeting-01.md
-│   ├── meeting-02.md
-│   └── notes.md
-└── .gitignore
+├── tsconfig.json
+├── .gitignore
+└── src/
+    └── index.ts
 ```
 
-> **Note:** This structure represents the planned organization of the project. Additional files and folders will be added throughout the academy.
+> The project structure will continue to evolve as additional tools, resources, prompts, and documentation are implemented throughout the academy.
 
 ---
 
 ## Prerequisites
 
-Before working on this project, make sure you have:
+Before running this project, make sure you have:
 
 - Node.js (v20 or later)
 - npm
 - Git
 - Visual Studio Code (recommended)
-- MCP TypeScript SDK (`@modelcontextprotocol/sdk@^1.29.0`)
 
 ---
 
@@ -83,7 +79,7 @@ Navigate to the project directory:
 cd nextflows-mcp-server
 ```
 
-Install the project dependencies:
+Install the dependencies:
 
 ```bash
 npm install
@@ -93,30 +89,45 @@ npm install
 
 ## Running the Project
 
-The MCP server is currently **under development** as part of the NextFlows Academy.
-
-As new modules are completed, this repository will be updated with the implementation and execution instructions.
-
-The expected development command will be:
+Start the MCP server in development mode:
 
 ```bash
 npm run dev
 ```
 
-> This command will become available once the server implementation is added.
+The server communicates using the **STDIO transport** and can be tested using the **MCP Inspector**.
+
+Launch the Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+On Windows, configure it with:
+
+```text
+Command:
+npx.cmd
+
+Arguments:
+tsx src/index.ts
+```
+
+The current implementation provides a simple **`greet`** tool for testing and learning purposes.
 
 ---
 
-## Learning Roadmap
+## Learning Progress
 
 - [x] Git & GitHub Setup
 - [x] MCP Fundamentals
 - [x] Development Environment Setup
-- [ ] Build the First MCP Tool
+- [x] Build the First MCP Server
+- [x] Implement the First MCP Tool (`greet`)
+- [x] Test the Server using MCP Inspector
 - [ ] Build MCP Resources
 - [ ] Build Prompt Templates
-- [ ] Connect the Server to Claude Desktop
-- [ ] Test using MCP Inspector
+- [ ] Connect the Server to an AI Engine
 - [ ] Build a Complete MCP Server
 
 ---
